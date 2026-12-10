@@ -32,15 +32,19 @@ export function ScrollProgressBar() {
   return <div ref={barRef} className="scroll-progress-bar" aria-hidden="true" />;
 }
 
-/** Verbatim Journova Text Reveal: opacity 0->1, y 40px->0, 900ms cubic-bezier(0.22,1,0.36,1) */
+/** Verbatim Journova Text Reveal: opacity 0->1, y (30/40px)->0, 900ms cubic-bezier(0.22,1,0.36,1) */
 export function RevealText({
   children,
   delay = 0,
+  y = 40,
+  duration = 900,
   immediate = false,
   className = "",
 }: {
   children: React.ReactNode;
   delay?: number;
+  y?: number;
+  duration?: number;
   immediate?: boolean;
   className?: string;
 }) {
@@ -76,11 +80,16 @@ export function RevealText({
     return () => obs.disconnect();
   }, [immediate]);
 
+  const cssVars = {
+    "--reveal-y": `${y}px`,
+    "--reveal-dur": `${duration}ms`,
+  } as React.CSSProperties;
+
   if (immediate) {
     return (
       <div
-        className={`reveal-immediate ${className}`}
-        style={delay > 0 ? { animationDelay: `${Math.min(delay, 120)}ms` } : undefined}
+        className={`reveal-immediate-text ${className}`}
+        style={delay > 0 ? { ...cssVars, animationDelay: `${delay}ms` } : cssVars}
       >
         {children}
       </div>
@@ -91,22 +100,28 @@ export function RevealText({
     <div
       ref={ref}
       className={`reveal-text ${visible ? "is-visible" : ""} ${className}`}
-      style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay > 0 ? { ...cssVars, transitionDelay: `${delay}ms` } : cssVars}
     >
       {children}
     </div>
   );
 }
 
-/** Verbatim Journova Media/Card Reveal: opacity 0->1, y 60px->0, scale 0.97->1, 1100ms [0.22,1,0.36,1] */
+/** Verbatim Journova Media/Card Reveal: opacity 0->1, y (50/60/80px)->0, 900ms/1100ms [0.22,1,0.36,1] */
 export function RevealMedia({
   children,
-  delay = 150,
+  delay = 0,
+  y = 60,
+  scale = 1,
+  duration = 900,
   immediate = false,
   className = "",
 }: {
   children: React.ReactNode;
   delay?: number;
+  y?: number;
+  scale?: number;
+  duration?: number;
   immediate?: boolean;
   className?: string;
 }) {
@@ -142,11 +157,17 @@ export function RevealMedia({
     return () => obs.disconnect();
   }, [immediate]);
 
+  const cssVars = {
+    "--reveal-y": `${y}px`,
+    "--reveal-scale": `${scale}`,
+    "--reveal-dur": `${duration}ms`,
+  } as React.CSSProperties;
+
   if (immediate) {
     return (
       <div
-        className={`reveal-immediate ${className}`}
-        style={delay > 0 ? { animationDelay: `${Math.min(delay, 120)}ms` } : undefined}
+        className={`reveal-immediate-media ${className}`}
+        style={delay > 0 ? { ...cssVars, animationDelay: `${delay}ms` } : cssVars}
       >
         {children}
       </div>
@@ -157,7 +178,7 @@ export function RevealMedia({
     <div
       ref={ref}
       className={`reveal-media ${visible ? "is-visible" : ""} ${className}`}
-      style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay > 0 ? { ...cssVars, transitionDelay: `${delay}ms` } : cssVars}
     >
       {children}
     </div>

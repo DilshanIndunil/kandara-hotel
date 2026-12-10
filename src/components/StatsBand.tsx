@@ -21,7 +21,7 @@ export function StatsBand({
 
         <div className="mt-14 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 pt-10 border-t border-[var(--olive)]/12">
           {STATS.map((stat, idx) => (
-            <RevealText key={stat.label} delay={idx * 70}>
+            <RevealText key={stat.label} y={30} delay={idx * 80}>
               <div>
                 <div className="type-stat">
                   <CountUpNumber

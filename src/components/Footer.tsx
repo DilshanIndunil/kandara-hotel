@@ -68,7 +68,7 @@ export function Footer() {
                     placeholder="Your email address"
                     className="w-full h-[50px] rounded-full border border-white/20 bg-white/[0.08] px-5 text-[14px] text-[var(--sand)] placeholder:text-[var(--sand-glass)] focus:border-[var(--sand)] focus:outline-none transition-colors"
                   />
-                  <button type="submit" className="btn-pill btn-pill--sand w-full">
+                  <button type="submit" className="btn-pill btn-pill--subscribe w-full">
                     Subscribe
                   </button>
                 </form>
@@ -89,18 +89,12 @@ export function Footer() {
             </p>
             <div className="space-y-1.5 text-[14px]">
               <div>
-                <a
-                  href={`mailto:${BRAND.email}`}
-                  className="text-[var(--sand)]/90 hover:text-[var(--amber)] transition-colors"
-                >
+                <a href={`mailto:${BRAND.email}`} className="footer-link">
                   {BRAND.email}
                 </a>
               </div>
               <div>
-                <a
-                  href={BRAND.phoneHref}
-                  className="text-[var(--sand)]/90 hover:text-[var(--amber)] transition-colors"
-                >
+                <a href={BRAND.phoneHref} className="footer-link">
                   {BRAND.phone}
                 </a>
               </div>
@@ -114,32 +108,32 @@ export function Footer() {
             </h6>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li>
-                <Link href="/about-us" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/about-us" className="footer-link">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/our-team" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/our-team" className="footer-link">
                   Our Team
                 </Link>
               </li>
               <li>
-                <Link href="/rooms" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/rooms" className="footer-link">
                   Rooms
                 </Link>
               </li>
               <li>
-                <Link href="/accommodation" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/accommodation" className="footer-link">
                   The Stay
                 </Link>
               </li>
               <li>
-                <Link href="/our-services" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/our-services" className="footer-link">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/contact-us" className="footer-link">
                   Contact
                 </Link>
               </li>
@@ -153,22 +147,22 @@ export function Footer() {
             </h6>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li>
-                <Link href="/contact-us#booking" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/contact-us#booking" className="footer-link">
                   Book Your Stay
                 </Link>
               </li>
               <li>
-                <Link href="/accommodation" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/accommodation" className="footer-link">
                   Guest Information
                 </Link>
               </li>
               <li>
-                <Link href="/our-services#faqs" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/our-services#faqs" className="footer-link">
                   FAQs
                 </Link>
               </li>
               <li>
-                <Link href="/journal" className="text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors">
+                <Link href="/journal" className="footer-link">
                   Journal
                 </Link>
               </li>
@@ -190,7 +184,7 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 text-[var(--sand)]/85 hover:text-[var(--white)] transition-colors"
+                    className="footer-link inline-flex items-center gap-2.5"
                   >
                     {item.icon === "instagram" && (
                       <Instagram className="h-4 w-4 text-[var(--amber)] shrink-0" strokeWidth={1.6} />
@@ -213,13 +207,13 @@ export function Footer() {
         <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-[var(--sand-glass)]">
           <p>© 2026 {BRAND.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-[var(--sand)] transition-colors">
+            <Link href="/privacy-policy" className="footer-link">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-[var(--sand)] transition-colors">
+            <Link href="/terms-and-conditions" className="footer-link">
               Terms &amp; Conditions
             </Link>
-            <Link href="/privacy-policy#cookies" className="hover:text-[var(--sand)] transition-colors">
+            <Link href="/privacy-policy#cookies" className="footer-link">
               Cookie Preferences
             </Link>
           </div>

@@ -28,10 +28,7 @@ export function RoomCard({ room }: { room: RoomItem }) {
             {room.specsLine}
           </p>
           <h4 className="mt-2 type-h4 !text-[var(--ink)]">
-            <Link
-              href={`/rooms/${room.slug}`}
-              className="hover:text-[var(--olive)] transition-colors duration-200"
-            >
+            <Link href={`/rooms/${room.slug}`}>
               {room.name}
             </Link>
           </h4>

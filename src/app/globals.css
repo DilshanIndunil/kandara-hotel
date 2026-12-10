@@ -325,7 +325,7 @@
     text-decoration-thickness: 1px;
   }
 
-  /* Smooth Mobile Drawer (CSS Grid row unfold, zero focus leak when closed) */
+  /* Smooth Mobile Drawer (Exact Journova 0.45s spring-ease unfold, zero focus leak when closed) */
   .mobile-drawer {
     position: fixed;
     top: 84px;
@@ -341,9 +341,9 @@
     border-bottom: 1px solid var(--line);
     box-shadow: 0 24px 48px -20px rgba(34, 38, 27, 0.2);
     transition:
-      grid-template-rows 0.4s var(--ease-reveal),
-      opacity 0.3s ease,
-      visibility 0s linear 0.4s;
+      grid-template-rows 0.45s var(--ease-reveal),
+      opacity 0.32s ease,
+      visibility 0s linear 0.45s;
   }
 
   .mobile-drawer[data-open="true"] {
@@ -352,8 +352,8 @@
     visibility: visible;
     pointer-events: auto;
     transition:
-      grid-template-rows 0.4s var(--ease-reveal),
-      opacity 0.3s ease,
+      grid-template-rows 0.45s var(--ease-reveal),
+      opacity 0.32s ease,
       visibility 0s linear 0s;
   }
 
@@ -361,8 +361,18 @@
     overflow: hidden;
   }
 
+  /* Footer Links (Verbatim Journova: 68% sand -> #ee9f4e amber in 0.2s cubic-bezier(0.44,0,0.56,1)) */
+  .footer-link {
+    color: var(--sand-glass);
+    transition: color 0.2s var(--ease-hover);
+  }
+
+  .footer-link:hover {
+    color: var(--amber);
+  }
+
   /* ==========================================================================
-     EXACT JOURNOVA PILL BUTTONS (radius 100px, height 49px, calm hover fill)
+     EXACT JOURNOVA PILL BUTTONS (radius 100px, height 49px, 0.25s [0.44,0,0.56,1])
      ========================================================================== */
   .btn-pill {
     display: inline-flex;
@@ -370,30 +380,32 @@
     justify-content: center;
     gap: 8px;
     min-height: 49px;
-    padding: 13px 30px;
+    padding: 15px 30px;
     border-radius: 100px;
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
-    line-height: 1.2;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     transition:
-      background-color 0.3s var(--ease-hover),
-      color 0.3s var(--ease-hover),
-      border-color 0.3s var(--ease-hover);
+      background-color 0.25s var(--ease-hover),
+      color 0.25s var(--ease-hover),
+      border-color 0.25s var(--ease-hover);
   }
 
   .btn-pill--primary {
     background-color: var(--olive);
-    color: var(--white);
+    color: var(--sand);
     border: 1px solid var(--olive);
   }
 
   .btn-pill--primary:hover {
     background-color: var(--olive-dark);
     border-color: var(--olive-dark);
+    color: var(--sand);
   }
 
   .btn-pill--outline {
@@ -404,9 +416,11 @@
 
   .btn-pill--outline:hover {
     background-color: var(--olive);
-    color: var(--white);
+    border-color: var(--olive);
+    color: var(--sand);
   }
 
+  /* Verbatim Journova Light Pill (CTA Banner & Deep Olive Band): #f4f2ea -> #e7eadd soft sage */
   .btn-pill--sand {
     background-color: var(--sand);
     color: var(--olive);
@@ -414,8 +428,22 @@
   }
 
   .btn-pill--sand:hover {
-    background-color: var(--white);
-    border-color: var(--white);
+    background-color: var(--sage-soft);
+    border-color: var(--sage-soft);
+    color: var(--olive);
+  }
+
+  /* Verbatim Journova Footer Subscribe Pill (GURj5_zBg-hover): #f4f2ea -> #ee9f4e warm amber */
+  .btn-pill--subscribe {
+    background-color: var(--sand);
+    color: var(--olive);
+    border: 1px solid var(--sand);
+  }
+
+  .btn-pill--subscribe:hover {
+    background-color: var(--amber);
+    border-color: var(--amber);
+    color: var(--olive);
   }
 
   .btn-pill--soft {
@@ -426,7 +454,7 @@
 
   .btn-pill--soft:hover {
     background-color: var(--olive);
-    color: var(--white);
+    color: var(--sand);
   }
 
   /* ==========================================================================
@@ -456,15 +484,11 @@
     box-shadow: 0px 24px 48px -16px rgba(34, 38, 27, 0.18);
   }
 
+  /* Calm editorial photo fill (Verbatim Journova: zero photo hover scale) */
   .photo-zoom {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s var(--ease-reveal);
-  }
-
-  .group:hover .photo-zoom {
-    transform: scale(1.045);
   }
 
   .glass-badge {
@@ -492,18 +516,18 @@
      ========================================================================== */
   .reveal-text {
     opacity: 0;
-    transform: translate3d(0, 40px, 0);
+    transform: translate3d(0, var(--reveal-y, 40px), 0);
     transition:
-      opacity 0.9s var(--ease-reveal),
-      transform 0.9s var(--ease-reveal);
+      opacity var(--reveal-dur, 0.9s) var(--ease-reveal),
+      transform var(--reveal-dur, 0.9s) var(--ease-reveal);
   }
 
   .reveal-media {
     opacity: 0;
-    transform: translate3d(0, 60px, 0) scale(0.97);
+    transform: translate3d(0, var(--reveal-y, 60px), 0) scale(var(--reveal-scale, 1));
     transition:
-      opacity 1.1s var(--ease-reveal),
-      transform 1.1s var(--ease-reveal);
+      opacity var(--reveal-dur, 0.9s) var(--ease-reveal),
+      transform var(--reveal-dur, 0.9s) var(--ease-reveal);
   }
 
   .reveal-text.is-visible,
@@ -512,19 +536,35 @@
     transform: none;
   }
 
-  /* Instant-LCP above-the-fold subtle settle (opacity stays visible for Frame-1 LCP) */
-  @keyframes kandaraHeroSettle {
+  /* Verbatim Journova Hero Cascade (pure CSS GPU-composited, Frame-1 LCP safe) */
+  @keyframes kandaraHeroRise {
     from {
-      transform: translate3d(0, 18px, 0);
+      opacity: 0;
+      transform: translate3d(0, var(--reveal-y, 30px), 0);
     }
     to {
+      opacity: 1;
       transform: translate3d(0, 0, 0);
     }
   }
 
-  .reveal-immediate {
-    opacity: 1;
-    animation: kandaraHeroSettle 0.75s var(--ease-reveal) both;
+  @keyframes kandaraHeroMediaRise {
+    from {
+      opacity: 0.01;
+      transform: translate3d(0, var(--reveal-y, 60px), 0) scale(var(--reveal-scale, 1));
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .reveal-immediate-text {
+    animation: kandaraHeroRise var(--reveal-dur, 0.9s) var(--ease-reveal) both;
+  }
+
+  .reveal-immediate-media {
+    animation: kandaraHeroMediaRise var(--reveal-dur, 0.9s) var(--ease-reveal) both;
   }
 
   /* Safeguard #9: Instant hover response after staggered reveal */
@@ -607,7 +647,8 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal-text,
   .reveal-media,
-  .reveal-immediate {
+  .reveal-immediate-text,
+  .reveal-immediate-media {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

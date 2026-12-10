@@ -100,12 +100,12 @@ export function Navbar() {
             className="lg:hidden inline-flex h-[44px] w-[44px] flex-col items-center justify-center gap-[5px] rounded-full bg-[var(--sage-soft)] text-[var(--ink)] transition-colors duration-200 hover:bg-[#dce1cf] cursor-pointer"
           >
             <span
-              className={`block h-[1.5px] w-[18px] rounded-full bg-[var(--ink)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`block h-[1.5px] w-[18px] rounded-full bg-[var(--olive)] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerOpen ? "translate-y-[3.25px] rotate-45" : ""
               }`}
             />
             <span
-              className={`block h-[1.5px] w-[18px] rounded-full bg-[var(--ink)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`block h-[1.5px] w-[18px] rounded-full bg-[var(--olive)] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerOpen ? "-translate-y-[3.25px] -rotate-45" : ""
               }`}
             />

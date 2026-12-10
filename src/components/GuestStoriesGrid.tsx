@@ -22,7 +22,7 @@ export function GuestStoriesGrid({
       }`}
     >
       {stories.map((item, idx) => (
-        <RevealMedia key={item.author} delay={idx * 90}>
+        <RevealMedia key={item.author} y={50} delay={50 + idx * 80} className="h-full">
           <article className="h-full rounded-[22px] bg-[var(--olive-mid)] p-7 sm:p-8 flex flex-col justify-between gap-8 text-[var(--sand)]">
             <div>
               {/* 5 Warm Amber Stars (matching Journova step 150) */}

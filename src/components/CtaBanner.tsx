@@ -23,7 +23,7 @@ export function CtaBanner({
   return (
     <section className="py-16 md:py-24 bg-[var(--linen)]">
       <div className="container-kandara">
-        <RevealMedia>
+        <RevealMedia y={60} delay={0} duration={900}>
           <div className="relative overflow-hidden rounded-[24px] min-h-[380px] sm:min-h-[430px] flex items-center justify-center text-center px-6 py-16 sm:px-12">
             {/* Single-Download Responsive Picture */}
             <picture className="absolute inset-0 h-full w-full pointer-events-none">
